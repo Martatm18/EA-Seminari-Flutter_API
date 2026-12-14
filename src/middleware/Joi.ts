@@ -4,6 +4,7 @@ import { NextFunction, Request, Response } from 'express';
 
 import { IAuthor } from '../models/Author';
 import { BOOK_LANGUAGES, BOOK_TAGS, IBook } from '../models/Book';
+import { IMessage } from '../models/Message';
 
 // Funcion que se encarga de validar los datos que llegan en una petición
 // Recibe un esquema de Joi y comprueba que el body cumple sus condiciones
@@ -170,6 +171,21 @@ export const Schemas = {
 
             //El campo de descripcion es opcional y puede ser un string vacio
             description: Joi.string().allow('').optional().example('Sinopsis o descripción del libro')
+        })
+    },
+
+    // Validaciones relacionadas con los mensajes del chat
+    message: {
+        // Esquema que se utiliza cuando queremos enviar un mensaje
+        create: Joi.object<IMessage>({
+            // El texto del mensaje es obligatorio y no puede estar vacío
+            text: Joi.string().trim().min(1).required().example('Hola, ¿qué tal?'),
+
+            // El emisor es obligatorio
+            sender: Joi.string().trim().min(1).required().example('marta'),
+
+            // La fecha de creación es opcional (si no se envía, Mongoose pone la actual)
+            createdAt: Joi.date().optional()
         })
     }
 };
