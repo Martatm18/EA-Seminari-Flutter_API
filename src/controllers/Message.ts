@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import MessageService from '../models/MessageServices';
+import MessageService from '../services/MessageServices';
 
 const createMessage = async (req: Request, res: Response, next: NextFunction) => {
     try {
