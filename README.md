@@ -1,3 +1,6 @@
+# Enllaç Vídeo Explicació Exercici Flutter Seminari 9: 
+https://drive.google.com/file/d/1X2PecVokhP0FDalLmb02mPnyXuyw3xPq/view?usp=sharing
+
 # Seminari 9: API REST para el BackOffice de Flutter
 
 API REST de ejemplo con dos recursos, **autores** y **libros**, organizada en capas
